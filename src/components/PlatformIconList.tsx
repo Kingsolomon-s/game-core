@@ -31,7 +31,7 @@ function PlatformIconList({ platforms }: Props) {
   };
 
   return (
-    <HStack margin={"0 20px 20px"}>
+    <HStack>
       {platforms.map((platform) => {
         const IconComponent = iconMap[platform.slug];
         return (
