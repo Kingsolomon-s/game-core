@@ -4,7 +4,7 @@ import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
 
 function GameGrid() {
-  const { games, error, isLoading } = useGames();
+  const { data, error, isLoading } = useGames();
   const skeletons = [1, 2, 3, 4, 5, 6]
   
   return (
@@ -16,12 +16,14 @@ function GameGrid() {
         padding={10}
       >
         {isLoading && skeletons.map(skeleton => <GameCardSkeleton  key={skeleton}/>)}
-        {games.map((game) => {
+        {data.map((game) => {
           return <GameCard key={game.id} game={game} />;
         })} 
       </SimpleGrid>
     </>
   );
 }
+
+
 
 export default GameGrid;
