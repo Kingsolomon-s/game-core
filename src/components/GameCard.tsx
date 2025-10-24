@@ -2,6 +2,7 @@ import type { Game } from "@/hooks/useGames";
 import { Card, Image, HStack } from "@chakra-ui/react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
+import getCroppedImageUrl from "@/services/image-url";
 
 interface GameProps {
   game: Game;
@@ -9,9 +10,9 @@ interface GameProps {
 
 function GameCard({ game }: GameProps) {
   return (
-    <Card.Root borderRadius={10} overflow="hidden">
+    <Card.Root borderRadius={10} overflow="hidden" >
       <Card.Body padding={0}>
-        <Image src={game.background_image} alt={game.name} />
+        <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
         <Card.Title margin={"20px 20px 10px"} fontSize="xl">
           {game.name}
         </Card.Title>
