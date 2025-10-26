@@ -1,16 +1,19 @@
-import useGames from "@/hooks/useGames";
+import useGames, { type Platform } from "@/hooks/useGames";
 import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
 import type { Genre } from "@/hooks/useGenres";
 
 interface Props {
-  selectedGenre: Genre | null
+  selectedGenre: Genre | null,
+  selectedPlatform: Platform | null
 }
 
-function GameGrid({selectedGenre}: Props) {
-  const { data, error, isLoading } = useGames(selectedGenre);
+function GameGrid({selectedGenre, selectedPlatform}: Props) {
+  const { data, error, isLoading } = useGames(selectedGenre, selectedPlatform);
   const skeletons = [1, 2, 3, 4, 5, 6]
+  console.log("data", data);
+  
   
   return (
     <>
