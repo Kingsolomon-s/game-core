@@ -1,7 +1,6 @@
 
 import type { GameQuery } from "@/App";
 import useData from "./useData";
-import type { Genre } from "./useGenres";
 
 export interface Platform {
   id: number;
@@ -19,6 +18,6 @@ export interface Game {
 
 
 const useGames = (gameQuery: GameQuery) => {
-  return useData<Game>("/games", {params: {genres: gameQuery.genre?.id, parent_platforms: gameQuery.platform?.id}}, [gameQuery])
+  return useData<Game>("/games", { params: { genres: gameQuery.genre?.id, parent_platforms: gameQuery.platform?.id, ordering: gameQuery.sortOrder } }, [gameQuery])
 };
 export default useGames   
