@@ -11,9 +11,7 @@ interface Props {
 
 function GameGrid({gameQuery}: Props) {
   const { data, error, isLoading } = useGames(gameQuery);
-  const skeletons = [1, 2, 3, 4, 5, 6]
-  console.log("data", data);
-  
+  const skeletons = [1, 2, 3, 4, 5, 6]  
   
   return (
     <>

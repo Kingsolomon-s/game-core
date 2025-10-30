@@ -10,9 +10,7 @@ interface Props {
 
 function PlatformSelector({onSelectPlatform, selectedPlatform}: Props) {
 
-    const {data, error} = usePlatforms()
-    console.log("platform data" , data);
-    
+    const {data, error} = usePlatforms()    
 
     if(error) return null
   return (
