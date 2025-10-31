@@ -3,6 +3,7 @@ import { Card, Image, HStack } from "@chakra-ui/react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCroppedImageUrl from "@/services/image-url";
+import Emoji from "./Emoji";
 
 interface GameProps {
   game: Game;
@@ -20,7 +21,7 @@ function GameCard({ game }: GameProps) {
           <CriticScore score={game.metacritic} />
         </HStack>
         <Card.Title margin={"10px 20px 20px"} fontSize="xl">
-          {game.name}
+          {game.name}<Emoji rating={game.rating_top} /> 
         </Card.Title>
       </Card.Body>
     </Card.Root>
