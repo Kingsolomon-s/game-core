@@ -13,15 +13,15 @@ function GameCard({ game }: GameProps) {
     <Card.Root borderRadius={10} overflow="hidden" >
       <Card.Body padding={0}>
         <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
-        <Card.Title margin={"20px 20px 10px"} fontSize="xl">
-          {game.name}
-        </Card.Title>
-        <HStack justifyContent={"space-between"} margin={"0 20px 20px"}>
+        <HStack justifyContent={"space-between"} margin={"20px 20px 10px"}>
           <PlatformIconList
             platforms={game.parent_platforms.map((p) => p.platform)}
           />
           <CriticScore score={game.metacritic} />
         </HStack>
+        <Card.Title margin={"10px 20px 20px"} fontSize="xl">
+          {game.name}
+        </Card.Title>
       </Card.Body>
     </Card.Root>
   );
