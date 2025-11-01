@@ -1,5 +1,5 @@
 import type { Platform } from "@/hooks/useGames";
-import { HStack, Icon } from "@chakra-ui/react";
+import { HStack} from "@chakra-ui/react";
 import {
   FaWindows,
   FaPlaystation,
